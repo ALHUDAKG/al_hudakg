@@ -1,120 +1,149 @@
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
-body {
-    font-family: Arial, sans-serif;
-    background: #f5f5f0;
-    color: #243b2d;
-}
+import {
+    getFirestore,
+    collection,
+    getDocs
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-header {
-    background: #183d2b;
-    color: white;
-    text-align: center;
-    padding: 25px 10px;
-}
+const firebaseConfig = {
+    apiKey: "AIzaSyBYs-GG4z5auNzm0_zumGaekrVUcP-oOxU",
+    authDomain: "al-hudakg.firebaseapp.com",
+    projectId: "al-hudakg",
+    storageBucket: "al-hudakg.firebasestorage.app",
+    messagingSenderId: "1031495796918",
+    appId: "1:1031495796918:web:6faafa053962a108df3e17"
+};
 
-header h1 {
-    letter-spacing: 3px;
-}
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
 
-nav {
-    background: white;
-    padding: 15px;
-    text-align: center;
-}
+let products = [];
+let cart = [];
 
-nav a {
-    color: #183d2b;
-    text-decoration: none;
-    margin: 10px;
-    font-weight: bold;
-}
+const productList = document.getElementById("productList");
+const cartItems = document.getElementById("cartItems");
+const totalElement = document.getElementById("total");
 
-.hero {
-    text-align: center;
-    padding: 45px 15px;
-    background: #e5ecdf;
-}
+async function loadProducts() {
+    productList.textContent = "Загрузка товаров...";
 
-.hero h2 {
-    font-size: 27px;
-}
+    try {
+        const snapshot = await getDocs(collection(db, "products"));
 
-button {
-    background: #24583d;
-    color: white;
-    border: none;
-    padding: 12px 18px;
-    border-radius: 7px;
-    cursor: pointer;
-}
+        products = snapshot.docs.map(doc => ({
+            id: doc.id,
+            ...doc.data()
+        }));
 
-.products {
-    max-width: 1100px;
-    margin: auto;
-    padding: 25px 15px;
-}
+        showProducts();
 
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 18px;
-}
-
-.card {
-    background: white;
-    padding: 15px;
-    border-radius: 12px;
-    text-align: center;
-}
-
-.card img {
-    width: 100%;
-    height: 190px;
-    object-fit: contain;
-}
-
-.price {
-    font-size: 20px;
-    font-weight: bold;
-    margin: 12px;
-}
-
-.cart {
-    background: white;
-    max-width: 700px;
-    margin: 25px auto;
-    padding: 20px;
-    border-radius: 12px;
-}
-
-.cart-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    border-bottom: 1px solid #ddd;
-    padding: 10px 0;
-}
-
-.remove {
-    background: #a33b35;
-    padding: 6px 10px;
-}
-
-footer {
-    background: #183d2b;
-    color: white;
-    text-align: center;
-    padding: 25px;
-}
-
-@media(max-width:500px) {
-    nav a {
-        margin: 5px;
+    } catch (error) {
+        console.error(error);
+        productList.textContent = "Ошибка загрузки товаров.";
     }
 }
+
+function showProducts() {
+    productList.innerHTML = "";
+
+    products.forEach((product, index) => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const img = document.createElement("img");
+        img.src = product.image || "";
+        img.alt = product.name || "Товар";
+
+        const name = document.createElement("h3");
+        name.textContent = product.name || "Без названия";
+
+        const price = document.createElement("div");
+        price.className = "price";
+        price.textContent = `${product.price || 0} сом`;
+
+        const button = document.createElement("button");
+        button.textContent = "В корзину";
+        button.addEventListener("click", () => addToCart(index));
+
+        card.append(img, name, price, button);
+        productList.appendChild(card);
+    });
+
+    if (products.length === 0) {
+        productList.textContent = "Товаров пока нет.";
+    }
+}
+
+function addToCart(index) {
+    cart.push(products[index]);
+    showCart();
+}
+
+function showCart() {
+    cartItems.innerHTML = "";
+
+    if (cart.length === 0) {
+        cartItems.textContent = "Корзина пуста";
+    }
+
+    cart.forEach((product, index) => {
+        const row = document.createElement("div");
+        row.className = "cart-row";
+
+        const text = document.createElement("span");
+        text.textContent =
+            `${product.name} — ${product.price} сом`;
+
+        const button = document.createElement("button");
+        button.className = "remove";
+        button.textContent = "Удалить";
+
+        button.addEventListener("click", () => {
+            cart.splice(index, 1);
+            showCart();
+        });
+
+        row.append(text, button);
+        cartItems.appendChild(row);
+    });
+
+    const sum = cart.reduce(
+        (total, product) => total + Number(product.price || 0),
+        0
+    );
+
+    totalElement.textContent = `Итого: ${sum} сом`;
+}
+
+function order() {
+    if (cart.length === 0) {
+        alert("Сначала добавьте товар в корзину");
+        return;
+    }
+
+    const sum = cart.reduce(
+        (total, product) => total + Number(product.price || 0),
+        0
+    );
+
+    const message =
+        "Здравствуйте! Хочу оформить заказ:\n" +
+        cart.map(product =>
+            `${product.name} — ${product.price} сом`
+        ).join("\n") +
+        `\nИтого: ${sum} сом`;
+
+    window.open(
+        "https://wa.me/996503578718?text=" +
+        encodeURIComponent(message),
+        "_blank"
+    );
+}
+
+document.getElementById("orderButton")
+    .addEventListener("click", order);
+
+showCart();
+loadProducts();
