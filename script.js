@@ -2,148 +2,124 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
 import {
-    getFirestore,
-    collection,
-    getDocs
+  getFirestore,
+  collection,
+  getDocs
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig = {
-    apiKey: "AIzaSyBYs-GG4z5auNzm0_zumGaekrVUcP-oOxU",
-    authDomain: "al-hudakg.firebaseapp.com",
-    projectId: "al-hudakg",
-    storageBucket: "al-hudakg.firebasestorage.app",
-    messagingSenderId: "1031495796918",
-    appId: "1:1031495796918:web:6faafa053962a108df3e17"
+  apiKey: "AIzaSyBYs-GG4z5auNzm0_zumGaekcVruP-oOxU",
+  authDomain: "al-hudakg.firebaseapp.com",
+  projectId: "al-hudakg",
+  storageBucket: "al-hudakg.firebasestorage.app",
+  messagingSenderId: "1031495796918",
+  appId: "1:1031495796918:web:6faafa053962a108df3e17"
 };
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-let products = [];
-let cart = [];
-
 const productList = document.getElementById("productList");
 const cartItems = document.getElementById("cartItems");
 const totalElement = document.getElementById("total");
+const orderButton = document.getElementById("orderButton");
+
+let cart = [];
 
 async function loadProducts() {
-    productList.textContent = "Загрузка товаров...";
+  try {
+    const snapshot = await getDocs(collection(db, "products"));
 
-    try {
-        const snapshot = await getDocs(collection(db, "products"));
-
-        products = snapshot.docs.map(doc => ({
-            id: doc.id,
-            ...doc.data()
-        }));
-
-        showProducts();
-
-    } catch (error) {
-        console.error(error);
-        productList.textContent = "Ошибка загрузки товаров.";
-    }
-}
-
-function showProducts() {
     productList.innerHTML = "";
 
-    products.forEach((product, index) => {
-        const card = document.createElement("div");
-        card.className = "card";
+    snapshot.forEach((doc) => {
+      const product = doc.data();
 
-        const img = document.createElement("img");
-        img.src = product.image || "";
-        img.alt = product.name || "Товар";
+      const card = document.createElement("div");
+      card.className = "product-card";
 
-        const name = document.createElement("h3");
-        name.textContent = product.name || "Без названия";
+      const image = document.createElement("img");
+      image.src = product.image || "";
+      image.alt = product.name || "Товар";
 
-        const price = document.createElement("div");
-        price.className = "price";
-        price.textContent = `${product.price || 0} сом`;
+      const name = document.createElement("h3");
+      name.textContent = product.name || "Товар";
 
-        const button = document.createElement("button");
-        button.textContent = "В корзину";
-        button.addEventListener("click", () => addToCart(index));
+      const price = document.createElement("p");
+      price.textContent = `${product.price || 0} сом`;
 
-        card.append(img, name, price, button);
-        productList.appendChild(card);
+      const button = document.createElement("button");
+      button.textContent = "Себетке кошуу";
+      button.addEventListener("click", () => {
+        cart.push(product);
+        renderCart();
+      });
+
+      card.append(image, name, price, button);
+      productList.appendChild(card);
     });
 
-    if (products.length === 0) {
-        productList.textContent = "Товаров пока нет.";
+    if (snapshot.empty) {
+      productList.textContent = "Азырынча товар жок.";
     }
+  } catch (error) {
+    console.error("Товарларды жүктөөдө ката:", error);
+    productList.textContent = "Товарларды жүктөө мүмкүн болгон жок.";
+  }
 }
 
-function addToCart(index) {
-    cart.push(products[index]);
-    showCart();
-}
+function renderCart() {
+  cartItems.innerHTML = "";
+  let total = 0;
 
-function showCart() {
-    cartItems.innerHTML = "";
+  cart.forEach((product, index) => {
+    const price = Number(product.price) || 0;
+    total += price;
 
-    if (cart.length === 0) {
-        cartItems.textContent = "Корзина пуста";
-    }
+    const row = document.createElement("div");
+    row.className = "cart-row";
 
-    cart.forEach((product, index) => {
-        const row = document.createElement("div");
-        row.className = "cart-row";
+    const name = document.createElement("span");
+    name.textContent = `${product.name} — ${price} сом`;
 
-        const text = document.createElement("span");
-        text.textContent =
-            `${product.name} — ${product.price} сом`;
-
-        const button = document.createElement("button");
-        button.className = "remove";
-        button.textContent = "Удалить";
-
-        button.addEventListener("click", () => {
-            cart.splice(index, 1);
-            showCart();
-        });
-
-        row.append(text, button);
-        cartItems.appendChild(row);
+    const remove = document.createElement("button");
+    remove.className = "remove";
+    remove.textContent = "Өчүрүү";
+    remove.addEventListener("click", () => {
+      cart.splice(index, 1);
+      renderCart();
     });
 
-    const sum = cart.reduce(
-        (total, product) => total + Number(product.price || 0),
-        0
-    );
+    row.append(name, remove);
+    cartItems.appendChild(row);
+  });
 
-    totalElement.textContent = `Итого: ${sum} сом`;
+  totalElement.textContent = `${total} сом`;
 }
 
-function order() {
-    if (cart.length === 0) {
-        alert("Сначала добавьте товар в корзину");
-        return;
-    }
+orderButton.addEventListener("click", () => {
+  if (cart.length === 0) {
+    alert("Себетиңиз бош!");
+    return;
+  }
 
-    const sum = cart.reduce(
-        (total, product) => total + Number(product.price || 0),
-        0
-    );
+  let message = "Саламатсызбы! AL_HUDAKG дүкөнүнөн буйрутма бергим келет:\n\n";
 
-    const message =
-        "Здравствуйте! Хочу оформить заказ:\n" +
-        cart.map(product =>
-            `${product.name} — ${product.price} сом`
-        ).join("\n") +
-        `\nИтого: ${sum} сом`;
+  cart.forEach((product, index) => {
+    message += `${index + 1}. ${product.name} — ${product.price} сом\n`;
+  });
 
-    window.open(
-        "https://wa.me/996503578718?text=" +
-        encodeURIComponent(message),
-        "_blank"
-    );
-}
+  const total = cart.reduce(
+    (sum, product) => sum + (Number(product.price) || 0),
+    0
+  );
 
-document.getElementById("orderButton")
-    .addEventListener("click", order);
+  message += `\nЖалпы: ${total} сом`;
 
-showCart();
+  window.open(
+    `https://wa.me/996503578718?text=${encodeURIComponent(message)}`,
+    "_blank"
+  );
+});
+
 loadProducts();
