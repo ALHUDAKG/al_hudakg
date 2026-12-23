@@ -4,75 +4,134 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AL_HUDAKG — Интернет дүкөнү</title>
+    <meta name="theme-color" content="#082719">
+    <title>AL_HUDA — Ислам дүкөнү</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div class="top-line">
-    <span>AL_HUDAKG</span>
-    <span>Интернет дүкөнү</span>
+    <span>✦ AL_HUDA</span>
+    <span>Ыйман • Билим • Жакшылык</span>
 </div>
 
 <header class="site-header">
     <a class="brand" href="#home">
-        <span class="brand-mark">✦</span>
-        <span class="brand-name">AL_HUDAKG</span>
+        <span class="brand-mark">☾</span>
+        <span class="brand-name">AL_HUDA</span>
     </a>
 
     <nav class="main-nav">
         <a href="#home">Башкы бет</a>
+        <a href="#categories">Категориялар</a>
         <a href="#products">Товарлар</a>
-        <a href="#cart">Себет</a>
+        <a href="#cart">Себет 🛒</a>
     </nav>
-
-    <a class="header-order" href="#products">
-        Товар тандоо ↗
-    </a>
 </header>
 
 <main>
+
 <section class="hero" id="home">
+    <div class="hero-pattern"></div>
 
     <div class="hero-copy">
-        <div class="eyebrow">AL_HUDAKG ДҮКӨНҮНӨ КОШ КЕЛИҢИЗ</div>
+        <div class="eyebrow">✦ AL_HUDA ДҮКӨНҮНӨ КОШ КЕЛИҢИЗ ✦</div>
 
-        <h1>Ар бир<br><em>деталда өзгөчөлүк.</em></h1>
+        <h1>AL-HUDA</h1>
+
+        <h2>Ыйман • Билим • Жакшылык</h2>
 
         <p class="hero-text">
-            Биздин товарлар менен таанышыңыз.
-            Өзүңүзгө жакканын тандап,
-            буйрутмаңызды ыңгайлуу жол менен бериңиз.
+            Ислам дүйнөсүнө керектүү буюмдар
+            жана өзгөчө белектер.
+            Өзүңүзгө жаккан товарды тандаңыз.
         </p>
 
-        <a class="gold-button" href="#products">
-            Товарларды көрүү →
+        <a class="gold-button" href="#categories">
+            Категорияларды көрүү →
         </a>
     </div>
 
     <div class="hero-art">
-        <div class="arch arch-back"></div>
-        <div class="arch arch-front">
-            <div class="arch-inner"></div>
-            <div class="arch-pattern">✦</div>
-        </div>
-        <div class="crescent">☾</div>
-        <div class="floating-star">✧</div>
-        <div class="art-caption">AL_HUDAKG</div>
+        <div class="hero-crescent">☾</div>
+        <div class="hero-star">✧</div>
+        <div class="hero-mosque">🕌</div>
+        <div class="hero-caption">AL_HUDA</div>
+    </div>
+</section>
+
+<section class="categories section-wrap" id="categories">
+
+    <div class="section-heading">
+        <span>AL_HUDA</span>
+        <h2>Товарлардын <em>категориялары</em></h2>
+        <p>Керектүү бөлүмдү тандаңыз.</p>
+    </div>
+
+    <div class="category-grid">
+
+        <button class="category-card" data-category="namaz">
+            <div class="category-picture picture-one">🕌</div>
+            <h3>Намаз килемчелери</h3>
+            <span>Товарларды көрүү →</span>
+        </button>
+
+        <button class="category-card" data-category="tasbih">
+            <div class="category-picture picture-two">📿</div>
+            <h3>Тасбихтер жана атрибутика</h3>
+            <span>Товарларды көрүү →</span>
+        </button>
+
+        <button class="category-card" data-category="books">
+            <div class="category-picture picture-three">📖</div>
+            <h3>Куран жана китептер</h3>
+            <span>Товарларды көрүү →</span>
+        </button>
+
+        <button class="category-card" data-category="gifts">
+            <div class="category-picture picture-four">🎁</div>
+            <h3>Белектер жана сувенирлер</h3>
+            <span>Товарларды көрүү →</span>
+        </button>
+
+    </div>
+</section>
+
+<section class="products section-wrap" id="products">
+
+    <div class="section-heading">
+        <span>AL_HUDA ДҮКӨНҮ</span>
+        <h2 id="productsTitle">Биздин <em>товарлар</em></h2>
+        <p id="productsDescription">
+            Жаккан товарларыңызды тандаңыз.
+        </p>
+    </div>
+
+    <div class="product-tools">
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="⌕ Товар издөө..."
+        >
+
+        <button id="showAllButton" type="button">
+            Бардык товарлар
+        </button>
+    </div>
+
+    <div class="grid" id="productList">
+        <p>Товарлар жүктөлүүдө...</p>
     </div>
 
 </section>
 
-<section class="products section-wrap" id="products">
-    <h2>Биздин <em>товарлар</em></h2>
-    <p>Жаккан товарларыңызды тандаңыз.</p>
-
-    <div class="grid" id="productList"></div>
-</section>
-
 <section class="cart-section" id="cart">
     <div class="cart-inner">
-        <h2>Сиздин <em>себетиңиз</em></h2>
+
+        <div class="section-heading">
+            <span>AL_HUDA</span>
+            <h2>Сиздин <em>себетиңиз</em></h2>
+        </div>
 
         <div class="cart-panel">
             <div id="cartItems">Себет бош</div>
@@ -80,22 +139,26 @@
             <div class="cart-summary">
                 <h3 id="total">Жалпы: 0 сом</h3>
 
-                <button id="orderButton">
+                <button id="orderButton" type="button">
                     WhatsApp аркылуу буйрутма берүү
                 </button>
             </div>
         </div>
     </div>
 </section>
+
 </main>
 
 <footer class="site-footer">
-    <h3>✦ AL_HUDAKG</h3>
-    <p>Дарек:ЗАРЯ,НУРЛАНП.Чуй 1397/2</p>
-    <p>+996503578718</p>
-    <p>+996706578717</p>
+    <h2>☾ AL_HUDA</h2>
+    <p>Ыйман • Билим • Жакшылык</p>
+    <p>Дарек: Чүй проспекти, 1397/2</p>
+    <p>Байланыш: +996 503 578 718</p>
+    <p>Instagram: AL_HUDAKG</p>
+    <small>© AL_HUDA — Бардык укуктар корголгон</small>
 </footer>
 
 <script type="module" src="script.js"></script>
+
 </body>
 </html>
