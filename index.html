@@ -1,51 +1,99 @@
 
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ky">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AL_HUDAKG — Интернет-магазин</title>
+    <title>AL_HUDAKG — Интернет дүкөнү</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-    <h1>AL_HUDAKG</h1>
-    <p>Добро пожаловать в наш магазин</p>
+<div class="top-line">
+    <span>AL_HUDAKG</span>
+    <span>Интернет дүкөнү</span>
+</div>
+
+<header class="site-header">
+    <a class="brand" href="#home">
+        <span class="brand-mark">✦</span>
+        <span class="brand-name">AL_HUDAKG</span>
+    </a>
+
+    <nav class="main-nav">
+        <a href="#home">Башкы бет</a>
+        <a href="#products">Товарлар</a>
+        <a href="#cart">Себет</a>
+    </nav>
+
+    <a class="header-order" href="#products">
+        Товар тандоо ↗
+    </a>
 </header>
 
-<nav>
-    <a href="#home">Главная</a>
-    <a href="#products">Товары</a>
-    <a href="#cart">Корзина</a>
-</nav>
-
+<main>
 <section class="hero" id="home">
-    <h2>AL_HUDAKG</h2>
-    <p>Выбирайте товары в нашем магазине</p>
-    <a href="#products">
-        <button>Смотреть товары</button>
-    </a>
+
+    <div class="hero-copy">
+        <div class="eyebrow">AL_HUDAKG ДҮКӨНҮНӨ КОШ КЕЛИҢИЗ</div>
+
+        <h1>Ар бир<br><em>деталда өзгөчөлүк.</em></h1>
+
+        <p class="hero-text">
+            Биздин товарлар менен таанышыңыз.
+            Өзүңүзгө жакканын тандап,
+            буйрутмаңызды ыңгайлуу жол менен бериңиз.
+        </p>
+
+        <a class="gold-button" href="#products">
+            Товарларды көрүү →
+        </a>
+    </div>
+
+    <div class="hero-art">
+        <div class="arch arch-back"></div>
+        <div class="arch arch-front">
+            <div class="arch-inner"></div>
+            <div class="arch-pattern">✦</div>
+        </div>
+        <div class="crescent">☾</div>
+        <div class="floating-star">✧</div>
+        <div class="art-caption">AL_HUDAKG</div>
+    </div>
+
 </section>
 
-<section class="products" id="products">
-    <h2>Наши товары</h2>
+<section class="products section-wrap" id="products">
+    <h2>Биздин <em>товарлар</em></h2>
+    <p>Жаккан товарларыңызды тандаңыз.</p>
+
     <div class="grid" id="productList"></div>
 </section>
 
-<section class="cart" id="cart">
-    <h2>Корзина</h2>
-    <div id="cartItems">Корзина пуста</div>
-    <h3 id="total">Итого: 0 сом</h3>
-    <button id="orderButton">
-        Оформить заказ через WhatsApp
-    </button>
-</section>
+<section class="cart-section" id="cart">
+    <div class="cart-inner">
+        <h2>Сиздин <em>себетиңиз</em></h2>
 
-<footer>
-    <h3>AL_HUDAKG</h3>
-    <p>Проспект Чуй 1397/2</p>
+        <div class="cart-panel">
+            <div id="cartItems">Себет бош</div>
+
+            <div class="cart-summary">
+                <h3 id="total">Жалпы: 0 сом</h3>
+
+                <button id="orderButton">
+                    WhatsApp аркылуу буйрутма берүү
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer class="site-footer">
+    <h3>✦ AL_HUDAKG</h3>
+    <p>Дарек:ЗАРЯ,НУРЛАНП.Чуй 1397/2</p>
     <p>+996503578718</p>
+    <p>+996706578717</p>
 </footer>
 
 <script type="module" src="script.js"></script>
