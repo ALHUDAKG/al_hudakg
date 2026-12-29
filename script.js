@@ -115,6 +115,9 @@ function renderProducts() {
 
         const price = document.createElement("p");
         price.textContent = `${Number(product.price) || 0} сом`;
+        const description = document.createElement("p");
+description.className = "product-description";
+description.textContent = product.description || "";
 
         const button = document.createElement("button");
         button.textContent = "Себетке кошуу";
@@ -125,7 +128,7 @@ function renderProducts() {
             alert("Товар себетке кошулду!");
         });
 
-        card.append(image, name, price, button);
+        card.append(image, name, price, description, button);
         productList.appendChild(card);
     });
 }
