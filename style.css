@@ -603,3 +603,12 @@ body {
         height: 110px;
     }
 }
+
+body {
+    background-color: #062719;
+    background-image: url("background.png");
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: cover;
+    background-attachment: fixed;
+}
