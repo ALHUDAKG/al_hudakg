@@ -47,15 +47,16 @@ const categories = {
         description: "Куран жана пайдалуу китептер"
     },
     hygiene: {
-    name: "Гигиена жана кам көрүү",
-    description: "Самын, шампунь, зайтун майы жана башка кам көрүү каражаттары"
-},
+        name: "Гигиена жана кам көрүү",
+        description: "Самын, шампунь, зайтун майы жана башка каражаттар"
+    },
     gifts: {
         name: "Белектер жана сувенирлер",
         description: "Өзгөчө белектер жана сувенирлер"
     }
 };
 
+// FIREBASE'ДЕН ТОВАРЛАРДЫ ЖҮКТӨӨ
 async function loadProducts() {
     try {
         productList.textContent = "Товарлар жүктөлүүдө...";
@@ -71,20 +72,21 @@ async function loadProducts() {
             });
         });
 
+        // Башкы бетте бардык товарлар көрүнөт
+        selectedCategory = "all";
         renderProducts();
+
     } catch (error) {
         console.error("Firebase катасы:", error);
-        productList.textContent =
-            "Товарларды жүктөө мүмкүн болгон жок.";
+        productList.textContent = "Товарларды жүктөө мүмкүн болгон жок.";
     }
 }
 
+// ТОВАРЛАРДЫ КӨРСӨТҮҮ
 function renderProducts() {
     productList.innerHTML = "";
 
-    const searchText = searchInput.value
-        .trim()
-        .toLowerCase();
+    const searchText = searchInput.value.trim().toLowerCase();
 
     const filteredProducts = products.filter((product) => {
         const categoryMatch =
@@ -92,16 +94,13 @@ function renderProducts() {
             product.category === selectedCategory;
 
         const nameMatch =
-            (product.name || "")
-                .toLowerCase()
-                .includes(searchText);
+            (product.name || "").toLowerCase().includes(searchText);
 
         return categoryMatch && nameMatch;
     });
 
     if (filteredProducts.length === 0) {
-        productList.textContent =
-            "Бул бөлүмдө азырынча товар жок.";
+        productList.textContent = "Бул бөлүмдө азырынча товар жок.";
         return;
     }
 
@@ -119,9 +118,10 @@ function renderProducts() {
 
         const price = document.createElement("p");
         price.textContent = `${Number(product.price) || 0} сом`;
+
         const description = document.createElement("p");
-description.className = "product-description";
-description.textContent = product.description || "";
+        description.className = "product-description";
+        description.textContent = product.description || "";
 
         const button = document.createElement("button");
         button.textContent = "Себетке кошуу";
@@ -137,6 +137,46 @@ description.textContent = product.description || "";
     });
 }
 
+// КАТЕГОРИЯНЫ ТАНДОО
+function selectCategory(category) {
+    selectedCategory = category;
+
+    if (category === "all") {
+        productsTitle.innerHTML = "Биздин <em>товарлар</em>";
+        productsDescription.textContent =
+            "Жаккан товарларыңызды тандаңыз.";
+    } else if (categories[category]) {
+        productsTitle.textContent = categories[category].name;
+        productsDescription.textContent =
+            categories[category].description;
+    }
+
+    renderProducts();
+
+    document.getElementById("products").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+// КАТЕГОРИЯЛАРДЫН БАСКЫЧТАРЫ
+document.querySelectorAll(".category-card").forEach((button) => {
+    button.addEventListener("click", () => {
+        selectCategory(button.dataset.category);
+    });
+});
+
+// БАРДЫК ТОВАРЛАРДЫ КӨРСӨТҮҮ
+showAllButton.addEventListener("click", () => {
+    selectCategory("all");
+});
+
+// ТОВАР ИЗДӨӨ
+searchInput.addEventListener("input", () => {
+    renderProducts();
+});
+
+// СЕБЕТ
 function renderCart() {
     cartItems.innerHTML = "";
 
@@ -154,8 +194,7 @@ function renderCart() {
         row.className = "cart-row";
 
         const name = document.createElement("span");
-        name.textContent =
-            `${product.name} — ${price} сом`;
+        name.textContent = `${product.name} — ${price} сом`;
 
         const remove = document.createElement("button");
         remove.className = "remove";
@@ -173,57 +212,7 @@ function renderCart() {
     totalElement.textContent = `Жалпы: ${total} сом`;
 }
 
-function selectCategory(category) {
-    selectedCategory = category;
-
-    if (category === "all") {
-        productsTitle.innerHTML = "Биздин <em>товарлар</em>";
-        productsDescription.textContent =
-            "Жаккан товарларыңызды тандаңыз.";
-    } else {
-        productsTitle.textContent = categories[category].name;
-        productsDescription.textContent =
-            categories[category].description;
-    }
-
-    renderProducts();
-
-    document.getElementById("products").scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
-}
-    if (category === "all") {
-        productsTitle.innerHTML = "Биздин <em>товарлар</em>";
-        productsDescription.textContent =
-            "Жаккан товарларыңызды тандаңыз.";
-    } else {
-        productsTitle.textContent = categories[category].name;
-        productsDescription.textContent =
-            categories[category].description;
-    }
-
-    renderProducts();
-
-    document.getElementById("products").scrollIntoView({
-        behavior: "smooth"
-    });
-}
-
-document.querySelectorAll(".category-card").forEach((button) => {
-    button.addEventListener("click", () => {
-        selectCategory(button.dataset.category);
-    });
-});
-
-showAllButton.addEventListener("click", () => {
-    selectCategory("all");
-});
-
-searchInput.addEventListener("input", () => {
-    renderProducts();
-});
-
+// WHATSAPP БУЙРУТМАСЫ
 orderButton.addEventListener("click", () => {
     if (cart.length === 0) {
         alert("Себетиңиз бош!");
@@ -234,13 +223,11 @@ orderButton.addEventListener("click", () => {
         "Саламатсызбы! AL_HUDA дүкөнүнөн буйрутма бергим келет:\n\n";
 
     cart.forEach((product, index) => {
-        message +=
-            `${index + 1}. ${product.name} — ${product.price} сом\n`;
+        message += `${index + 1}. ${product.name} — ${product.price} сом\n`;
     });
 
     const total = cart.reduce(
-        (sum, product) =>
-            sum + (Number(product.price) || 0),
+        (sum, product) => sum + (Number(product.price) || 0),
         0
     );
 
@@ -252,5 +239,6 @@ orderButton.addEventListener("click", () => {
     );
 });
 
+// БАШТАЛГАНДА
 renderCart();
 loadProducts();
