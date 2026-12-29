@@ -664,3 +664,31 @@ body {
 .gold-button {
     margin: 0 auto;
 }
+/* Сайттын башындагы жазуулар */
+.hero-copy {
+    text-align: center;
+}
+
+.hero-copy .eyebrow {
+    font-size: 20px;
+    text-align: center;
+    width: 100%;
+}
+
+.hero-copy h2 {
+    font-size: 20px;
+    text-align: center;
+    width: 100%;
+}
+
+.hero-copy .hero-text {
+    font-size: 20px;
+    text-align: center;
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-copy .gold-button {
+    font-size: 20px;
+}
