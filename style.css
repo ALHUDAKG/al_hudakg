@@ -640,55 +640,99 @@ body {
     }
 }
 
-/* HERO TEXT CENTER */
+
+/* HERO - БАШКЫ БЕТТИН ЖАЗУУЛАРЫ */
+
 .hero {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     text-align: center;
+    min-height: 490px;
+    padding: 65px 6%;
 }
 
 .hero-copy {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     text-align: center;
 }
 
-.hero h1 {
-    display: none;
+/* AL-HUDA чоң жазуусун алып салуу */
+.hero-copy h1 {
+    display: none !important;
 }
 
-.hero-text {
-    margin-left: auto;
-    margin-right: auto;
+/* Кош келиңиз */
+.hero-copy .eyebrow {
+    color: var(--gold);
+    font-size: 20px !important;
+    text-align: center;
+    width: 100%;
+    margin-bottom: 25px;
 }
 
-.gold-button {
+/* Ыйман • Билим • Жакшылык */
+.hero-copy h2 {
+    color: var(--gold);
+    font-size: 20px !important;
+    text-align: center;
+    width: 100%;
+    margin: 12px 0 20px;
+}
+
+/* Товарлар тууралуу маалымат */
+.hero-copy .hero-text {
+    color: #c0cec2;
+    font-size: 20px !important;
+    line-height: 1.8;
+    text-align: center;
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto 30px;
+}
+
+/* Категорияларды көрүү баскычы */
+.hero-copy .gold-button {
+    display: inline-block;
+    font-size: 20px !important;
+    padding: 17px 30px;
     margin: 0 auto;
 }
-/* Сайттын башындагы жазуулар */
-.hero-copy {
-    text-align: center;
+
+/* Мечиттин сүрөтүн ортого жайгаштыруу */
+.hero-art {
+    margin: 35px auto 0;
 }
 
-.hero-copy .eyebrow {
-    font-size: 20px;
-    text-align: center;
-    width: 100%;
-}
+/* ТЕЛЕФОН ҮЧҮН */
+@media (max-width: 700px) {
+    .hero {
+        padding: 45px 15px;
+        min-height: auto;
+    }
 
-.hero-copy h2 {
-    font-size: 20px;
-    text-align: center;
-    width: 100%;
-}
+    .hero-copy .eyebrow {
+        font-size: 18px !important;
+    }
 
-.hero-copy .hero-text {
-    font-size: 20px;
-    text-align: center;
-    max-width: 750px;
-    margin-left: auto;
-    margin-right: auto;
-}
+    .hero-copy h2 {
+        font-size: 20px !important;
+    }
 
-.hero-copy .gold-button {
-    font-size: 20px;
+    .hero-copy .hero-text {
+        font-size: 18px !important;
+    }
+
+    .hero-copy .gold-button {
+        font-size: 18px !important;
+    }
 }
