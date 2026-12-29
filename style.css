@@ -612,3 +612,11 @@ body {
     background-size: cover;
     background-attachment: fixed;
 }
+.top-line,
+header,
+nav,
+.hero,
+.hero-content {
+    background: transparent !important;
+    background-color: transparent !important;
+}
