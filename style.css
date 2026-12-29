@@ -602,3 +602,28 @@ body {
     object-fit: cover;
     display: block;
 }
+.category-picture {
+    z-index: 0;
+}
+
+.category-card h3,
+.category-card span {
+    position: relative;
+    z-index: 2;
+    color: white;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.9);
+}
+
+.category-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.category-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    z-index: 1;
+}
