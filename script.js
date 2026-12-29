@@ -185,6 +185,23 @@ function selectCategory(category) {
     renderProducts();
 
     document.getElementById("products").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+    if (category === "all") {
+        productsTitle.innerHTML = "Биздин <em>товарлар</em>";
+        productsDescription.textContent =
+            "Жаккан товарларыңызды тандаңыз.";
+    } else {
+        productsTitle.textContent = categories[category].name;
+        productsDescription.textContent =
+            categories[category].description;
+    }
+
+    renderProducts();
+
+    document.getElementById("products").scrollIntoView({
         behavior: "smooth"
     });
 }
