@@ -1,4 +1,4 @@
-
+```css
 * {
     margin: 0;
     padding: 0;
@@ -640,9 +640,7 @@ body {
     }
 }
 
-
 /* HERO - БАШКЫ БЕТТИН ЖАЗУУЛАРЫ */
-
 .hero {
     display: flex !important;
     flex-direction: column;
@@ -736,14 +734,13 @@ body {
         font-size: 18px !important;
     }
 }
-.section-heading p {
+
+/* КАТЕГОРИЯЛАР БӨЛҮМҮНҮН ТҮШҮНДҮРМӨСҮ */
+.categories .section-heading p {
+    color: #b18a46;
     font-size: 20px;
     font-weight: 600;
     margin-top: 12px;
     line-height: 1.6;
 }
-.categories .section-heading p {
-    color: var(--gold);
-    font-size: 20px;
-    font-weight: 600;
-}
+```
