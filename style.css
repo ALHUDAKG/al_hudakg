@@ -742,3 +742,8 @@ body {
     margin-top: 12px;
     line-height: 1.6;
 }
+.categories .section-heading p {
+    color: var(--gold);
+    font-size: 20px;
+    font-weight: 600;
+}
